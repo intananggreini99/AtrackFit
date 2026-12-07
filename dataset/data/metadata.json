@@ -1,0 +1,97 @@
+{
+  "judul": "Dataset simulasi AtrackFit - seluruh Kota Kediri dan Kabupaten Kediri",
+  "status": "DATA SIMULASI berformat keluaran sensor; bukan hasil pengukuran lapangan",
+  "periode": [
+    "2026-09-01 00:00:00",
+    "2026-10-26 23:00:00"
+  ],
+  "zona_waktu": "WIB (Asia/Jakarta, UTC+7)",
+  "seed": 2026,
+  "wilayah": {
+    "desa_kelurahan": 390,
+    "kecamatan": 29,
+    "desa_kelurahan_berjalan_di_graf": 390,
+    "koridor_uji_lapangan": [
+      "Sidomulyo",
+      "Bulu",
+      "Mojoroto",
+      "Semampir",
+      "Balowerti"
+    ],
+    "desa_kelurahan_tanpa_ruas_di_graf": 0
+  },
+  "data_acuan": {
+    "iqair": "simulasi berskema API IQAir AirVisual v2 (/v2/city), polling tiap jam; PM2.5 latar dan cuaca (tp, hu, pr, ws, wd, ic) untuk 11 kota IQAir",
+    "ispu": "simulasi berskema ISPU KLHK stasiun SPKU Kota Kediri Ngronggo; acuan darat untuk kalibrasi A1 dan kisaran gas latar (CO, NO2, O3, SO2)",
+    "kota_iqair": [
+      "Kediri",
+      "Pare",
+      "Ngasem",
+      "Gampengrejo",
+      "Wates",
+      "Kertosono",
+      "Nganjuk",
+      "Jombang",
+      "Ngantru",
+      "Tulungagung",
+      "Blitar"
+    ],
+    "catatan": "IQAir untuk Kediri berasal dari model berbasis satelit; elevasi lokasi perkiraan kasar dari jarak ke G. Kelud dan G. Wilis (bukan DEM)"
+  },
+  "graf": {
+    "jumlah_komponen_awal": 151,
+    "penghubung_otomatis": 28,
+    "node_total": 40745,
+    "node_lcc": 40315,
+    "ruas_total": 54519,
+    "ruas_lcc_sebelum_dipecah": 54223,
+    "ruas_lcc": 63359
+  },
+  "jumlah_ruas": 63359,
+  "panjang_jalan_km": {
+    "Kabupaten Kediri": 8156.4,
+    "Kota Kediri": 574.7
+  },
+  "jumlah_perangkat": 43,
+  "perangkat_per_interval_s": {
+    "300": 27,
+    "60": 16
+  },
+  "baris_telemetri": 1703446,
+  "kejadian": {
+    "kemacetan": 90,
+    "pembakaran_lahan": 60,
+    "pembakaran_sampah": 60
+  },
+  "jumlah_kejadian": 210,
+  "ispu_indikatif_ruas_jam_pct": {
+    "Sedang": 76.24,
+    "Baik": 17.9,
+    "Tidak Sehat": 5.86,
+    "Sangat Tidak Sehat": 0.0,
+    "Berbahaya": 0.0
+  },
+  "pm25_ruas_rerata": 30.29,
+  "jumlah_pengguna": 60,
+  "jumlah_sesi": 1000,
+  "sesi_per_olahraga": {
+    "bersepeda": 368,
+    "lari": 323,
+    "jalan_kaki": 309
+  },
+  "sesi_selesai_sama_dengan_mulai": 440,
+  "sesi_per_wilayah_mulai": {
+    "Kabupaten Kediri": 629,
+    "Kota Kediri": 371
+  },
+  "jumlah_kandidat": 4012,
+  "jumlah_titik_jejak": 370283,
+  "sumber": {
+    "jalan_kota": "Layer JaringanJalan Kota Kediri (RBI; Kepgub Jatim; Kepmen PUPR 367/2023; Kepmen Hub 296/2020), github.com/nafishaalmaswibowo21/WebGIS-Service-Area-Halte-Bus-di-Kota-Kediri",
+    "jalan_kabupaten": "OpenStreetMap (ODbL): ekstrak PBF extract.bbbike.org bbox 111.75,-8.05,112.45,-7.55 (6 Desember 2026), diolah siapkan_osm_pbf.py",
+    "batas_desa": "github.com/fityannugroho/idn-area-boundary (dari Alf-Anas/batas-administrasi-indonesia, 13 Juni 2023) + nama/kode idn-area-data 4.0.1 (Kepmendagri)",
+    "sungai": "github.com/dheaawp/PETA-PERSEBARAN-WISATA-DAN-UMKM-KABUPATEN-KEDIRI (layer Sungai)",
+    "ispu": "Permen LHK P.14/MENLHK/SETJEN/KUM.1/7/2020; data stasiun dari ispu.menlhk.go.id (KLHK)",
+    "iqair": "IQAir AirVisual API v2 (api.airvisual.com/v2/city); AQI US titik potong revisi 2024"
+  }
+}

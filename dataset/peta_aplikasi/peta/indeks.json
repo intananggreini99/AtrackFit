@@ -1,0 +1,529 @@
+{
+ "sumber": "OpenStreetMap (ODbL), ekstrak BBBike PBF 2026-12-06",
+ "lisensi": "© kontributor OpenStreetMap, ODbL",
+ "bangunan_tambahan": [],
+ "potongan": [
+  {
+   "kode": "35.06.01",
+   "kecamatan": "Semen",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.01.json",
+   "bbox": [
+    111.78794,
+    -7.87984,
+    112.00959,
+    -7.78918
+   ],
+   "bangunan": 7309,
+   "lahan": 110,
+   "air": 27,
+   "jalan": 220,
+   "ikon": 0,
+   "kb": 377
+  },
+  {
+   "kode": "35.06.02",
+   "kecamatan": "Mojo",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.02.json",
+   "bbox": [
+    111.7923,
+    -8.01692,
+    111.99443,
+    -7.84436
+   ],
+   "bangunan": 1024,
+   "lahan": 113,
+   "air": 25,
+   "jalan": 212,
+   "ikon": 0,
+   "kb": 116
+  },
+  {
+   "kode": "35.06.03",
+   "kecamatan": "Kras",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.03.json",
+   "bbox": [
+    111.94265,
+    -8.0356,
+    112.01376,
+    -7.9213
+   ],
+   "bangunan": 56,
+   "lahan": 1,
+   "air": 2,
+   "jalan": 292,
+   "ikon": 1,
+   "kb": 14
+  },
+  {
+   "kode": "35.06.04",
+   "kecamatan": "Ngadiluwih",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.04.json",
+   "bbox": [
+    111.96193,
+    -7.94056,
+    112.03206,
+    -7.85092
+   ],
+   "bangunan": 1839,
+   "lahan": 2,
+   "air": 8,
+   "jalan": 646,
+   "ikon": 1,
+   "kb": 90
+  },
+  {
+   "kode": "35.06.05",
+   "kecamatan": "Kandat",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.05.json",
+   "bbox": [
+    111.96288,
+    -7.96478,
+    112.07931,
+    -7.86401
+   ],
+   "bangunan": 51,
+   "lahan": 0,
+   "air": 9,
+   "jalan": 234,
+   "ikon": 1,
+   "kb": 14
+  },
+  {
+   "kode": "35.06.06",
+   "kecamatan": "Wates",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.06.json",
+   "bbox": [
+    112.05245,
+    -7.95976,
+    112.17106,
+    -7.84627
+   ],
+   "bangunan": 19460,
+   "lahan": 57,
+   "air": 19,
+   "jalan": 421,
+   "ikon": 6,
+   "kb": 695
+  },
+  {
+   "kode": "35.06.07",
+   "kecamatan": "Ngancar",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.07.json",
+   "bbox": [
+    112.10744,
+    -7.98037,
+    112.30618,
+    -7.89284
+   ],
+   "bangunan": 26128,
+   "lahan": 474,
+   "air": 63,
+   "jalan": 186,
+   "ikon": 5,
+   "kb": 1019
+  },
+  {
+   "kode": "35.06.08",
+   "kecamatan": "Puncu",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.08.json",
+   "bbox": [
+    112.16549,
+    -7.93203,
+    112.30752,
+    -7.77705
+   ],
+   "bangunan": 22202,
+   "lahan": 148,
+   "air": 19,
+   "jalan": 227,
+   "ikon": 3,
+   "kb": 840
+  },
+  {
+   "kode": "35.06.09",
+   "kecamatan": "Plosoklaten",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.09.json",
+   "bbox": [
+    112.10669,
+    -7.93806,
+    112.30045,
+    -7.8142
+   ],
+   "bangunan": 33405,
+   "lahan": 298,
+   "air": 39,
+   "jalan": 271,
+   "ikon": 1,
+   "kb": 1274
+  },
+  {
+   "kode": "35.06.10",
+   "kecamatan": "Gurah",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.10.json",
+   "bbox": [
+    112.05824,
+    -7.87703,
+    112.15749,
+    -7.7664
+   ],
+   "bangunan": 18914,
+   "lahan": 68,
+   "air": 42,
+   "jalan": 286,
+   "ikon": 2,
+   "kb": 692
+  },
+  {
+   "kode": "35.06.11",
+   "kecamatan": "Pagu",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.11.json",
+   "bbox": [
+    112.05714,
+    -7.82588,
+    112.1512,
+    -7.72339
+   ],
+   "bangunan": 966,
+   "lahan": 2,
+   "air": 8,
+   "jalan": 116,
+   "ikon": 0,
+   "kb": 43
+  },
+  {
+   "kode": "35.06.12",
+   "kecamatan": "Gampengrejo",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.12.json",
+   "bbox": [
+    112.00168,
+    -7.8007,
+    112.06631,
+    -7.73188
+   ],
+   "bangunan": 315,
+   "lahan": 10,
+   "air": 40,
+   "jalan": 215,
+   "ikon": 2,
+   "kb": 24
+  },
+  {
+   "kode": "35.06.13",
+   "kecamatan": "Grogol",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.13.json",
+   "bbox": [
+    111.83859,
+    -7.8061,
+    112.01127,
+    -7.70404
+   ],
+   "bangunan": 142,
+   "lahan": 55,
+   "air": 37,
+   "jalan": 379,
+   "ikon": 1,
+   "kb": 62
+  },
+  {
+   "kode": "35.06.14",
+   "kecamatan": "Papar",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.14.json",
+   "bbox": [
+    112.01174,
+    -7.76503,
+    112.13031,
+    -7.63949
+   ],
+   "bangunan": 1451,
+   "lahan": 177,
+   "air": 71,
+   "jalan": 170,
+   "ikon": 5,
+   "kb": 95
+  },
+  {
+   "kode": "35.06.15",
+   "kecamatan": "Purwoasri",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.15.json",
+   "bbox": [
+    112.07497,
+    -7.67957,
+    112.19616,
+    -7.57585
+   ],
+   "bangunan": 4804,
+   "lahan": 544,
+   "air": 106,
+   "jalan": 211,
+   "ikon": 37,
+   "kb": 270
+  },
+  {
+   "kode": "35.06.16",
+   "kecamatan": "Plemahan",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.16.json",
+   "bbox": [
+    112.10262,
+    -7.7621,
+    112.19505,
+    -7.66159
+   ],
+   "bangunan": 12767,
+   "lahan": 444,
+   "air": 53,
+   "jalan": 233,
+   "ikon": 152,
+   "kb": 626
+  },
+  {
+   "kode": "35.06.17",
+   "kecamatan": "Pare",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.17.json",
+   "bbox": [
+    112.12784,
+    -7.82646,
+    112.22466,
+    -7.73763
+   ],
+   "bangunan": 47121,
+   "lahan": 646,
+   "air": 40,
+   "jalan": 614,
+   "ikon": 204,
+   "kb": 1695
+  },
+  {
+   "kode": "35.06.18",
+   "kecamatan": "Kepung",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.18.json",
+   "bbox": [
+    112.20359,
+    -7.938,
+    112.32959,
+    -7.75772
+   ],
+   "bangunan": 31826,
+   "lahan": 137,
+   "air": 82,
+   "jalan": 299,
+   "ikon": 15,
+   "kb": 1181
+  },
+  {
+   "kode": "35.06.19",
+   "kecamatan": "Kandangan",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.19.json",
+   "bbox": [
+    112.23327,
+    -7.80061,
+    112.43012,
+    -7.7085
+   ],
+   "bangunan": 16633,
+   "lahan": 41,
+   "air": 54,
+   "jalan": 234,
+   "ikon": 6,
+   "kb": 622
+  },
+  {
+   "kode": "35.06.20",
+   "kecamatan": "Tarokan",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.20.json",
+   "bbox": [
+    111.86774,
+    -7.7672,
+    111.98805,
+    -7.66624
+   ],
+   "bangunan": 32,
+   "lahan": 7,
+   "air": 19,
+   "jalan": 222,
+   "ikon": 1,
+   "kb": 18
+  },
+  {
+   "kode": "35.06.21",
+   "kecamatan": "Kunjang",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.21.json",
+   "bbox": [
+    112.13822,
+    -7.69665,
+    112.23943,
+    -7.63171
+   ],
+   "bangunan": 147,
+   "lahan": 13,
+   "air": 36,
+   "jalan": 184,
+   "ikon": 2,
+   "kb": 23
+  },
+  {
+   "kode": "35.06.22",
+   "kecamatan": "Banyakan",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.22.json",
+   "bbox": [
+    111.80958,
+    -7.83968,
+    112.02419,
+    -7.75058
+   ],
+   "bangunan": 45,
+   "lahan": 52,
+   "air": 22,
+   "jalan": 297,
+   "ikon": 11,
+   "kb": 63
+  },
+  {
+   "kode": "35.06.23",
+   "kecamatan": "Ringinrejo",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.23.json",
+   "bbox": [
+    111.95318,
+    -8.01857,
+    112.11413,
+    -7.92051
+   ],
+   "bangunan": 570,
+   "lahan": 0,
+   "air": 13,
+   "jalan": 140,
+   "ikon": 0,
+   "kb": 32
+  },
+  {
+   "kode": "35.06.24",
+   "kecamatan": "Kayen Kidul",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.24.json",
+   "bbox": [
+    112.04844,
+    -7.76934,
+    112.15456,
+    -7.71622
+   ],
+   "bangunan": 5287,
+   "lahan": 1,
+   "air": 14,
+   "jalan": 116,
+   "ikon": 0,
+   "kb": 188
+  },
+  {
+   "kode": "35.06.25",
+   "kecamatan": "Ngasem",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.25.json",
+   "bbox": [
+    112.01605,
+    -7.83429,
+    112.08357,
+    -7.73664
+   ],
+   "bangunan": 2201,
+   "lahan": 43,
+   "air": 25,
+   "jalan": 473,
+   "ikon": 18,
+   "kb": 104
+  },
+  {
+   "kode": "35.06.26",
+   "kecamatan": "Badas",
+   "kab": "Kabupaten Kediri",
+   "berkas": "35.06.26.json",
+   "bbox": [
+    112.16535,
+    -7.76459,
+    112.2459,
+    -7.67954
+   ],
+   "bangunan": 29607,
+   "lahan": 5206,
+   "air": 179,
+   "jalan": 301,
+   "ikon": 269,
+   "kb": 1588
+  },
+  {
+   "kode": "35.71.01",
+   "kecamatan": "Mojoroto",
+   "kab": "Kota Kediri",
+   "berkas": "35.71.01.json",
+   "bbox": [
+    111.96715,
+    -7.86624,
+    112.02468,
+    -7.75744
+   ],
+   "bangunan": 10787,
+   "lahan": 113,
+   "air": 37,
+   "jalan": 0,
+   "ikon": 70,
+   "kb": 396
+  },
+  {
+   "kode": "35.71.02",
+   "kecamatan": "Kota",
+   "kab": "Kota Kediri",
+   "berkas": "35.71.02.json",
+   "bbox": [
+    112.00289,
+    -7.85502,
+    112.03562,
+    -7.78546
+   ],
+   "bangunan": 11017,
+   "lahan": 164,
+   "air": 44,
+   "jalan": 0,
+   "ikon": 136,
+   "kb": 412
+  },
+  {
+   "kode": "35.71.03",
+   "kecamatan": "Pesantren",
+   "kab": "Kota Kediri",
+   "berkas": "35.71.03.json",
+   "bbox": [
+    112.01666,
+    -7.87412,
+    112.08243,
+    -7.81464
+   ],
+   "bangunan": 2254,
+   "lahan": 31,
+   "air": 38,
+   "jalan": 0,
+   "ikon": 5,
+   "kb": 92
+  }
+ ]
+}
