@@ -1,0 +1,109 @@
+/* Gaya AtrackFit dengan TailwindCSS 4.
+   Identitas: hijau-biru Brantas (teal) untuk merek dan kontrol, oranye sinyal untuk rute, skala warna ISPU resmi,
+   Barlow Semi Condensed untuk angka dan judul, Barlow untuk teks.
+   Token warna adalah variabel CSS, jadi kelas seperti bg-panel dan text-tinta otomatis berganti di mode gelap.
+   Tata letak: satu kolom + navigasi bawah (ponsel, tablet tegak); panel samping + peta penuh (varian "lebar":
+   layar >= 1024 px, atau >= 640 px dalam posisi mendatar). */
+@import "tailwindcss";
+
+/* lebar: >= 1024 px, atau >= 640 px mendatar (ponsel besar/tablet dimiringkan, laptop, desktop).
+   sempit: kebalikannya (ponsel dan tablet tegak). Bentuk blok dipakai karena koma di bentuk singkat
+   @custom-variant (...) dibaca Tailwind sebagai pemisah selektor. */
+@custom-variant lebar {
+  @media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) { @slot; }
+}
+@custom-variant sempit {
+  @media (max-width: 63.99rem) and (orientation: portrait), (max-width: 39.99rem) { @slot; }
+}
+/* pendek: layar rendah (ponsel mendatar), rail navigasi dipadatkan */
+@custom-variant pendek {
+  @media (max-height: 30rem) { @slot; }
+}
+
+@theme {
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-angka: "Barlow Semi Condensed", "Barlow", ui-sans-serif, sans-serif;
+
+  --color-dasar: #ffffff;      /* permukaan panel dan kartu putih */
+  --color-latar: #eef3f1;      /* latar di balik panel */
+  --color-panel: #f2f6f5;      /* kotak isi di dalam panel */
+  --color-garis: #dbe3e1;
+  --color-tinta: #142024;
+  --color-redup: #586a6d;
+  --color-teal: #0e5a61;
+  --color-teal-isi: #ffffff;
+  --color-rute: #ff5a1f;
+  --color-peta: #e9eeeb;
+  --color-kota: #dfe7e3;
+  --color-kab: #eef2ef;
+  --color-batas: #9fb1ab;
+  --color-air: #9cc9e6;
+  --color-gps: #1a73e8;
+  --color-baik: #2e9e44;
+  --color-sedang: #2f6fdb;
+  --color-ts: #e8b800;
+  --color-sts: #d7263d;
+  --color-bhy: #1f1f1f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-dasar: #12191b;
+    --color-latar: #0a1012;
+    --color-panel: #1a2326;
+    --color-garis: #2a3639;
+    --color-tinta: #e7efee;
+    --color-redup: #9fb0b2;
+    --color-teal: #5cc3c9;
+    --color-teal-isi: #082a2e;
+    --color-peta: #141c1e;
+    --color-kota: #1b2628;
+    --color-kab: #162022;
+    --color-batas: #3d4f52;
+    --color-air: #24506b;
+    --color-bhy: #000000;
+  }
+}
+
+@layer base {
+  :root { color-scheme: light dark; -webkit-tap-highlight-color: transparent; }
+  html, body, #root { height: 100%; }
+  body { @apply bg-latar text-tinta font-sans antialiased; overflow: hidden; }
+  button, select, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid var(--color-rute); outline-offset: 2px; }
+  input[type=range] { accent-color: var(--color-teal); }
+  input[type=checkbox], input[type=radio] { accent-color: var(--color-teal); }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+}
+
+@layer components {
+  /* elemen yang dibuat langsung oleh MapLibre (bukan React) */
+  .kl { @apply pointer-events-none whitespace-nowrap text-xs font-semibold text-redup; text-shadow: 0 0 3px var(--color-peta), 0 0 3px var(--color-peta); }
+  .kl.kota { @apply text-tinta; }
+  .dekat .kl { display: none; }
+  .pin { @apply grid size-[26px] place-items-center border-2 border-white shadow-md; border-radius: 50% 50% 50% 0; }
+  .pin span { @apply font-angka text-xs font-bold text-white; }
+  .legchip { @apply pointer-events-none whitespace-nowrap rounded-full border-[1.5px] border-rute bg-dasar px-[7px] py-px font-angka text-xs font-bold text-tinta shadow; }
+  .maplibregl-ctrl-attrib { display: none; }
+
+  /* keterangan saat kursor/fokus di batang grafik dan kalender (data-tip) */
+  [data-tip] { position: relative; }
+  [data-tip]:hover::after, [data-tip]:focus-visible::after {
+    content: attr(data-tip); white-space: pre; pointer-events: none; z-index: 5;
+    @apply absolute bottom-[calc(100%+4px)] left-1/2 -translate-x-1/2 rounded-md bg-tinta px-2 py-1 text-xs font-medium leading-snug text-dasar shadow-md;
+  }
+  [data-tip].tl:hover::after, [data-tip].tl:focus-visible::after { @apply left-0 translate-x-0; }
+  [data-tip].tr:hover::after, [data-tip].tr:focus-visible::after { @apply left-auto right-0 translate-x-0; }
+}
+
+@utility scroll-tipis {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-garis) transparent;
+}
+@utility pb-aman {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}

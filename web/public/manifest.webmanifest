@@ -1,0 +1,19 @@
+{
+  "name": "AtrackFit Kediri",
+  "short_name": "AtrackFit",
+  "description": "ISPU per ruas jalan Kota dan Kabupaten Kediri, rute olahraga berpaparan rendah, dan pelacakan lari, bersepeda, jalan kaki.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef3f1",
+  "theme_color": "#0e5a61",
+  "categories": ["health", "fitness", "navigation"],
+  "icons": [
+    { "src": "ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

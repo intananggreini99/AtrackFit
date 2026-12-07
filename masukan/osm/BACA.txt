@@ -1,0 +1,2 @@
+Taruh ekstrak OpenStreetMap .osm.pbf baru di sini (mis. dari extract.bbbike.org, kotak 111.75,-8.05,112.45,-7.55),
+lalu jalankan DAG atrackfit_peta_osm dari UI Airflow.

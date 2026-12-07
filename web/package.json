@@ -1,0 +1,25 @@
+{
+  "name": "atrackfit-web",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Aplikasi web AtrackFit (React + MapLibre GL JS): ISPU per ruas jalan Kota dan Kabupaten Kediri, rute berpaparan rendah, pelacakan olahraga",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "maplibre-gl": "5.24.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@vitejs/plugin-react": "6.3.1",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.1"
+  }
+}

@@ -1,0 +1,11 @@
+# Dipasang di atas image apache/airflow:3.4.0 dengan constraint resmi Airflow 3.4.0 (Python 3.12)
+numpy
+pandas
+scipy
+requests
+psycopg[binary]
+# di luar constraint Airflow; versi yang sudah diuji
+shapely==2.2.0
+pyproj==3.8.0
+networkx==3.7
+osmium==4.3.2

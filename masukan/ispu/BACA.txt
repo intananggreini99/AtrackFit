@@ -1,0 +1,3 @@
+Taruh CSV ISPU KLHK per jam stasiun SPKU Kota Kediri Ngronggo di sini (mode asli).
+Kolom: waktu, pm10, pm25, so2, co, o3, no2, hc (ug/m3). Nama kolom lain dipetakan lewat ISPU_KOLOM di .env.
+DAG atrackfit_per_jam memuatnya lalu memindahkannya ke selesai/.

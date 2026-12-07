@@ -1,0 +1,208 @@
+# AtrackFit: seluruh sistem dalam Docker Compose
+#
+#   db           PostgreSQL 17 + PostGIS + TimescaleDB (data AtrackFit dan metadata Airflow)
+#   mqtt         Eclipse Mosquitto, broker pesan sensor IoT
+#   simulator    memutar ulang bacaan 43 sensor dari dataset ke MQTT (profil "simulasi")
+#   ingest       MQTT -> tabel telemetri
+#   airflow-*    Apache Airflow 3.4: kumpul, praproses, dan analisis (DAG di airflow/dags)
+#   api          FastAPI: status pipeline, sensor terkini, sesi olahraga
+#   web          nginx: aplikasi React + berkas data hasil Airflow + proksi /api
+#
+# Mulai:  cp .env.example .env  &&  docker compose up -d --build
+# Buka:   aplikasi http://localhost:8088   Airflow http://localhost:8080 (admin / sandi di .env)
+
+name: atrackfit
+
+x-airflow-env: &airflow-env
+  AIRFLOW__CORE__EXECUTOR: LocalExecutor
+  AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
+  AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${AIRFLOW_DB_USER}:${AIRFLOW_DB_PASSWORD}@db:5432/airflow
+  AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:-}
+  AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+  AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+  AIRFLOW__CORE__DEFAULT_TIMEZONE: Asia/Jakarta
+  AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-apiserver:8080/execution/
+  AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_JWT_SECRET}
+  AIRFLOW__API_AUTH__JWT_ISSUER: atrackfit
+  AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+  AIRFLOW__WEBSERVER__DEFAULT_UI_TIMEZONE: Asia/Jakarta
+  # Variable Airflow (bisa diubah di UI: Admin > Variables)
+  AIRFLOW_VAR_ATRACKFIT_MODE: ${ATRACKFIT_MODE:-simulasi}
+  AIRFLOW_VAR_IQAIR_KEY: ${IQAIR_KEY:-}
+  AIRFLOW_VAR_ISPU_URL: ${ISPU_URL:-}
+  AIRFLOW_VAR_ISPU_KOLOM: ${ISPU_KOLOM:-}
+  # pustaka pipeline atrackfit_pipa
+  ATRACKFIT_DB_URL: postgresql://${ATRACKFIT_DB_USER}:${ATRACKFIT_DB_PASSWORD}@db:5432/atrackfit
+  ATRACKFIT_DATASET: /opt/atrackfit/dataset
+  ATRACKFIT_KELUARAN: /opt/atrackfit/keluaran
+  ATRACKFIT_MASUKAN: /opt/atrackfit/masukan
+  ATRACKFIT_SKEMA: /opt/atrackfit/db/skema.sql
+  PYTHONPATH: /opt/atrackfit/pipa
+
+x-airflow: &airflow
+  build: ./airflow
+  image: atrackfit/airflow:3.4.0
+  environment: *airflow-env
+  user: "${AIRFLOW_UID:-50000}:0"
+  volumes:
+    - ./airflow/dags:/opt/airflow/dags
+    - ./airflow/pipa:/opt/atrackfit/pipa
+    - ./dataset:/opt/atrackfit/dataset
+    - ./masukan:/opt/atrackfit/masukan
+    - ./db/init/sql:/opt/atrackfit/db:ro
+    - keluaran:/opt/atrackfit/keluaran
+    - airflow-log:/opt/airflow/logs
+  restart: unless-stopped
+  depends_on: &airflow-depends
+    db:
+      condition: service_healthy
+    airflow-init:
+      condition: service_completed_successfully
+
+services:
+  db:
+    image: timescale/timescaledb-ha:pg17
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      ATRACKFIT_DB_USER: ${ATRACKFIT_DB_USER}
+      ATRACKFIT_DB_PASSWORD: ${ATRACKFIT_DB_PASSWORD}
+      AIRFLOW_DB_USER: ${AIRFLOW_DB_USER}
+      AIRFLOW_DB_PASSWORD: ${AIRFLOW_DB_PASSWORD}
+      TZ: Asia/Jakarta
+    volumes:
+      - db-data:/home/postgres/pgdata
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d atrackfit"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mqtt-data:/mosquitto/data
+    ports:
+      - "${MQTT_PORT:-1883}:1883"
+    restart: unless-stopped
+
+  simulator:
+    build: ./layanan
+    image: atrackfit/layanan:2.0
+    command: ["python", "simulator.py"]
+    profiles: ["simulasi"]
+    environment:
+      MQTT_HOST: mqtt
+      ATRACKFIT_DATASET: /opt/atrackfit/dataset
+      SIMULATOR_PERCEPATAN: ${SIMULATOR_PERCEPATAN:-1}
+    volumes:
+      - ./dataset:/opt/atrackfit/dataset:ro
+    depends_on:
+      - mqtt
+    restart: unless-stopped
+
+  ingest:
+    build: ./layanan
+    image: atrackfit/layanan:2.0
+    command: ["python", "ingest.py"]
+    environment:
+      MQTT_HOST: mqtt
+      MQTT_USER: ${MQTT_USER:-}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:-}
+      ATRACKFIT_DB_URL: postgresql://${ATRACKFIT_DB_USER}:${ATRACKFIT_DB_PASSWORD}@db:5432/atrackfit
+    depends_on:
+      db:
+        condition: service_healthy
+      mqtt:
+        condition: service_started
+    restart: unless-stopped
+
+  airflow-init:
+    <<: *airflow
+    user: "0:0"
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        mkdir -p /opt/atrackfit/keluaran/data /opt/airflow/logs
+        chown -R "${AIRFLOW_UID:-50000}:0" /opt/atrackfit/keluaran /opt/airflow/logs /opt/atrackfit/masukan
+        exec /entrypoint airflow version
+    environment:
+      <<: *airflow-env
+      _AIRFLOW_DB_MIGRATE: "true"
+      _AIRFLOW_WWW_USER_CREATE: "true"
+      _AIRFLOW_WWW_USER_USERNAME: ${AIRFLOW_ADMIN_USER:-admin}
+      _AIRFLOW_WWW_USER_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD}
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  airflow-apiserver:
+    <<: *airflow
+    command: api-server
+    ports:
+      - "${AIRFLOW_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  airflow-scheduler:
+    <<: *airflow
+    command: scheduler
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8974/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      <<: *airflow-depends
+      airflow-apiserver:
+        condition: service_healthy
+
+  airflow-dag-processor:
+    <<: *airflow
+    command: dag-processor
+    healthcheck:
+      test: ["CMD-SHELL", 'airflow jobs check --job-type DagProcessorJob --hostname "$${HOSTNAME}"']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  api:
+    build: ./api
+    image: atrackfit/api:2.0
+    environment:
+      ATRACKFIT_DB_URL: postgresql://${ATRACKFIT_DB_USER}:${ATRACKFIT_DB_PASSWORD}@db:5432/atrackfit
+      ATRACKFIT_MODE: ${ATRACKFIT_MODE:-simulasi}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    image: atrackfit/web:2.0
+    ports:
+      - "${WEB_PORT:-8088}:80"
+    volumes:
+      - keluaran:/srv/keluaran:ro
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  mqtt-data:
+  keluaran:
+  airflow-log:
